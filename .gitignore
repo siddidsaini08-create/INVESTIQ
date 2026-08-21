@@ -1,0 +1,5 @@
+.env
+node_modules/
+.DS_Store
+app_db.json
+package-lock.json

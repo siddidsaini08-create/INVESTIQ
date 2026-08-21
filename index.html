@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>INVESTIQ — Behavioral Finance Simulator</title>
+  <meta name="description"
+    content="Trade real markets. Our AI detects your emotional biases in real-time and coaches you to invest rationally. Practice investing psychology with virtual capital.">
+  <meta name="keywords"
+    content="investing simulator, behavioral finance, stock trading, AI coaching, virtual trading, emotional investing, NSE, crypto, portfolio">
+  <meta name="author" content="InvestIQ">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="InvestIQ">
+  <meta name="format-detection" content="telephone=no">
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="INVESTIQ — Behavioral Finance Simulator">
+  <meta property="og:description"
+    content="Practice investing psychology with virtual capital in hyper-realistic market simulations. AI detects your emotional biases in real-time.">
+  <meta property="og:image" content="https://investiq.app/og-image.png">
+  <meta property="og:url" content="https://investiq.app">
+  <meta property="og:site_name" content="InvestIQ">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="INVESTIQ — Behavioral Finance Simulator">
+  <meta name="twitter:description" content="AI-powered emotion-aware trading simulator. Learn to invest rationally.">
+  <meta name="twitter:image" content="https://investiq.app/og-image.png">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://investiq.app">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Syne:wght@300;400;500;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <div class="noise"></div>
+  <div id="cur"></div>
+  <div id="cur-r"></div>
+
+  <div id="view-landing" class="view active" style="display:block;">
+    <nav class="l-nav">
+      <div class="nav-logo" onclick="showLanding()" style="cursor:pointer">INVEST<span class="iq">IQ</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+      </ul>
+      <div class="nav-btns">
+        <button type="button" class="btn-out" onclick="showAuth('signin')">Login</button>
+        <button type="button" class="btn-solid" onclick="showAuth('signup')">Start Simulation</button>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-glow"></div>
+      <div class="ring-float" style="width:500px;height:500px;top:10%;left:-8%;animation-duration:22s"></div>
+      <div class="ring-float"
+        style="width:300px;height:300px;bottom:8%;right:-4%;animation-duration:16s;animation-delay:3s"></div>
+      <div class="hero-inner" id="hero-inner">
+        <div class="hero-chip"><span class="hero-chip-dot"></span>Fear-Free Investing Simulator</div>
+        <h1 class="hero-h">Capitalise & Invest without<br><span class="gn">Fear</span><br><span class="outline">With Confidence</span>
+        </h1>
+        <p class="hero-p">Practice investing psychology with virtual capital in hyper-realistic market simulations
+          designed to remove the fear of investing.</p>
+        <div class="hero-acts">
+          <button type="button" class="btn-green" onclick="showAuth('signup')"><span>Start Free
+              Simulation</span></button>
+          <button type="button" class="btn-out" onclick="document.getElementById('how').scrollIntoView()">Learn How It
+            Works</button>
+        </div>
+      </div>
+      <div class="scroll-ind">
+        <div class="scroll-bar"></div>
+        <span class="scroll-txt">Scroll</span>
+      </div>
+    </section>
+
+    <section class="home-sec" id="features">
+      <div class="sec-tag">The Problem</div>
+      <h2 class="sec-title">Emotions destroy<br>investment returns.</h2>
+      <p class="sec-sub">Studies show 70% of retail investors underperform the market due to emotional decision-making.
+        INVESTIQ fixes this.</p>
+      <div class="prob-grid">
+        <div class="prob-card reveal">
+          <div class="prob-card-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2L2 18h16L10 2z" stroke="#39FF14" stroke-width="1" fill="none" />
+              <line x1="10" y1="8" x2="10" y2="13" stroke="#39FF14" stroke-width="1" />
+              <circle cx="10" cy="15.5" r=".75" fill="#39FF14" />
+            </svg>
+          </div>
+          <h3>Panic Selling</h3>
+          <p>When markets drop, fear takes over. Investors sell at the worst possible moment, locking in losses and
+            missing the recovery.</p>
+        </div>
+        <div class="prob-card reveal reveal-d1">
+          <div class="prob-card-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="8" stroke="#39FF14" stroke-width="1" fill="none" />
+              <path d="M7 10l2 2 4-4" stroke="#39FF14" stroke-width="1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Overconfidence Bias</h3>
+          <p>After a winning streak, traders take excessive risks, convinced their instincts are superior to market
+            fundamentals.</p>
+        </div>
+        <div class="prob-card reveal reveal-d2">
+          <div class="prob-card-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="3" width="14" height="14" rx="1" stroke="#39FF14" stroke-width="1" fill="none" />
+              <line x1="3" y1="10" x2="17" y2="10" stroke="#39FF14" stroke-width="1" />
+              <line x1="10" y1="3" x2="10" y2="17" stroke="#39FF14" stroke-width="1" />
+            </svg>
+          </div>
+          <h3>FOMO Buying</h3>
+          <p>Fear of missing out drives investors to chase rallies at peak prices, entering positions just before
+            reversals occur.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <section class="home-sec" id="how">
+      <div class="sec-tag">How It Works</div>
+      <h2 class="sec-title">Four steps to<br>master your psychology.</h2>
+      <div class="timeline">
+        <div class="tl-step reveal">
+          <div class="tl-num">01</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Enter the Simulation</h3>
+            <p>Receive Rs 50,000 in virtual capital. Markets are live-mirrored with real historical volatility patterns,
+              news events, and emotional triggers designed to test you.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-num">02</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Face Breaking News</h3>
+            <p>Market-moving headlines appear without warning. Government regulations. Company scandals. Crash warnings.
+              You have 60 seconds to decide. Your heart rate would be elevated — that's the point.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-num">03</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Get Your Fear Profile</h3>
+            <p>AI analyzes every decision you made. When you hesitated. When you over-reacted. Your emotional
+              fingerprint is mapped to a psychological investor archetype.</p>
+          </div>
+        </div>
+        <div class="tl-step reveal">
+          <div class="tl-num">04</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>See Your Future Regret</h3>
+            <p>View the outcome if you'd followed a rational, emotion-free strategy. The gap between what you did and
+              what you could have done is your learning catalyst.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <section class="home-sec">
+      <div class="sec-tag">Fear Profiles</div>
+      <h2 class="sec-title">Which investor<br>type are you?</h2>
+      <div class="fear-grid">
+        <div class="fear-card reveal">
+          <div class="fear-icon">😰</div>
+          <h4>Panic Seller</h4>
+          <p>Exits at the first sign of red. Sells into every dip and watches recoveries alone.</p>
+        </div>
+        <div class="fear-card reveal reveal-d1">
+          <div class="fear-icon">🛡️</div>
+          <h4>Safe Player</h4>
+          <p>Avoids risk entirely. Preserves capital but sacrifices all growth opportunities.</p>
+        </div>
+        <div class="fear-card reveal reveal-d2">
+          <div class="fear-icon">🎯</div>
+          <h4>Risk Taker</h4>
+          <p>Loves volatility. Sometimes brilliant, sometimes catastrophic. Needs risk calibration.</p>
+        </div>
+        <div class="fear-card reveal reveal-d3">
+          <div class="fear-icon">🪨</div>
+          <h4>Endowment Effect</h4>
+          <p>The stubborn bagholder. Holds plummeting assets out of denial, purely because they "own it".</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <div class="home-cta">
+      <div class="sec-tag" style="justify-content:center">Begin Now</div>
+      <h2 class="sec-title reveal" style="text-align:center">The market doesn't<br>wait for calm minds.</h2>
+      <p class="sec-sub reveal" style="margin:0 auto 48px;text-align:center">Start your free simulation. No real money.
+        No real risk. Just real emotions.</p>
+      <div style="display:flex;gap:16px;justify-content:center" class="reveal">
+        <button type="button" class="btn-green" onclick="showAuth('signup')"><span>Get ₹50,000 Virtual
+            Capital</span></button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="view-auth" class="view">
+    <div class="auth-bg"></div>
+    <div class="auth-wrap">
+      <button type="button" class="auth-back" onclick="showLanding()">← Back to Home</button>
+      <div class="auth-card">
+        <div class="logo" style="margin-bottom:24px;font-size:24px">INVEST<span>IQ</span></div>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <div id="form-signin">
+          <div class="auth-title">Welcome back</div>
+          <div class="auth-sub">Sign in to your INVESTIQ account</div>
+          <div id="si-alert" class="alert-msg"></div>
+          
+          <!-- Step 1: Email Input -->
+          <div id="si-step-1">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input id="si-email" class="form-input" type="email" placeholder="you@example.com">
+            </div>
+            <button type="button" class="auth-submit" id="btn-send-otp" onclick="requestOTP()">Send OTP</button>
+          </div>
+
+          <!-- Step 2: OTP Input (Hidden by default) -->
+          <div id="si-step-2" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">Enter 6-Digit OTP</label>
+              <input id="si-otp" class="form-input" type="text" placeholder="------" maxlength="6" style="letter-spacing: 5px; text-align: center; font-size: 20px;">
+              <div style="font-size: 12px; color: #888; margin-top: 5px; text-align: center;">We've sent a code to your email. (Check the terminal console if running locally)</div>
+            </div>
+            <button type="button" class="auth-submit" id="btn-verify-otp" onclick="verifyOTP()">Verify & Login</button>
+            <div style="text-align: center; margin-top: 15px;">
+              <a href="#" onclick="resetOTPForm()" style="color: #39FF14; text-decoration: none; font-size: 14px;">Use a different email</a>
+            </div>
+          </div>
+
+          <div class="auth-switch" id="si-switch">No account? <a onclick="switchTab('signup')">Sign Up</a></div>
+        </div>
+
+        <div id="form-signup" style="display:none">
+          <div class="auth-title">Create account</div>
+          <div class="auth-sub">Start your behavioral finance journey</div>
+          <div id="su-alert" class="alert-msg"></div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input id="su-name" class="form-input" type="text" placeholder="Your Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input id="su-email" class="form-input" type="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input id="su-password" class="form-input" type="password" placeholder="Min 6 characters">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input id="su-confirm" class="form-input" type="password" placeholder="Repeat password">
+          </div>
+          <button type="button" class="auth-submit" onclick="handleSignUp()">Create Account</button>
+          <div class="auth-switch">Already have an account? <a onclick="switchTab('signin')">Sign In</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="app-shell">
+
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="logo" style="font-size: 26px; margin: 12px 0;">INVEST<span>IQ</span></div>
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-nav-item" id="nav-dashboard" onclick="navigate('dashboard')">
+          <span class="nav-icon">🏠</span>Dashboard
+        </div>
+        <div class="sb-nav-item" id="nav-simulator" onclick="navigate('simulator')">
+          <span class="nav-icon">📊</span>Simulator
+        </div>
+        <div class="sb-nav-item" id="nav-portfolio" onclick="navigate('portfolio')">
+          <span class="nav-icon">🤖</span>AI Portfolio
+        </div>
+        <div class="sb-nav-item" id="nav-notifications" onclick="navigate('notifications')">
+          <span class="nav-icon">🔔</span>Notifications
+          <span class="sb-notif-badge" id="sb-notif-badge" style="display:none">0</span>
+        </div>
+        <div class="sb-nav-item" id="nav-ai-tutor" onclick="toggleAITutor()">
+          <span class="nav-icon">✨</span>AI Tutor
+        </div>
+      </nav>
+      <div class="sb-user">
+        <div class="sb-user-info">
+          <div class="sb-avatar" id="sb-avatar">D</div>
+          <div style="overflow:hidden">
+            <div class="sb-name" id="sb-name">Demo User</div>
+            <div class="sb-email" id="sb-email-display">demo@investiq.com</div>
+          </div>
+        </div>
+        <button type="button" class="btn-signout" onclick="handleSignOut()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <div class="topbar">
+        <div class="topbar-title" id="page-title">Dashboard</div>
+        <div class="topbar-right">
+          <div class="topbar-greeting">Good <span id="topbar-tod">morning</span>, <span id="topbar-name">Demo</span> 👋
+          </div>
+          <div class="live-clock" id="live-clock"></div>
+          <div class="notif-bell-wrap">
+            <button type="button" class="notif-bell" id="notif-bell" onclick="toggleNotifPanel()"
+              title="Notifications">🔔<span class="notif-dot" id="notif-dot" style="display:none"></span></button>
+            <div class="notif-panel" id="notif-panel" style="display:none">
+              <div class="notif-panel-head">
+                <span>Notifications</span>
+                <button type="button" class="notif-clear-btn" onclick="clearNotifications()">Clear all</button>
+              </div>
+              <div class="notif-list" id="notif-list">
+                <div class="notif-empty">No notifications yet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-dashboard" class="content" style="display:none">
+        <div class="dash-welcome">
+          <div>
+            <h2 id="dash-greeting">Good morning, <span id="dash-name">Demo</span>! 👋</h2>
+            <p id="dash-sub">Your AI has been watching your trading patterns. Here's your summary.</p>
+            <p id="dash-datetime" style="font-size:12px;color:var(--t3);margin-top:4px;letter-spacing:.06em"></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="navigate('simulator')">Start Trading →</button>
+        </div>
+
+        <!-- Tip of the Day -->
+        <div class="tip-of-day" id="tip-of-day-card">
+          <div class="tip-header">
+            <span class="tip-badge">💡 Tip of the Day</span>
+            <span class="tip-date" id="tip-date"></span>
+          </div>
+          <p class="tip-text" id="tip-text">Loading today's trading wisdom...</p>
+          <div class="tip-category" id="tip-category">Market Fundamentals</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">VIRTUAL CAPITAL</div>
+            <div class="stat-val" id="ds-capital">₹50,000</div>
+            <div class="stat-change neutral">Starting balance</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">TOTAL P&L</div>
+            <div class="stat-val" id="ds-pnl">₹0</div>
+            <div class="stat-change neutral" id="ds-pnl-pct">No positions yet</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">TRADES MADE</div>
+            <div class="stat-val" id="ds-trades">0</div>
+            <div class="stat-change neutral">Total orders placed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">RATIONALITY SCORE</div>
+            <div class="stat-val" id="ds-rational">—</div>
+            <div class="stat-change neutral" id="ds-rational-label">Make your first trade</div>
+          </div>
+        </div>
+
+        <!-- Global Performance Card -->
+        <div class="dash-two-col" style="grid-template-columns: 1fr; margin-bottom: 24px;">
+          <div class="global-perf-card"
+            style="background:rgba(18,18,20,.6); border:1px solid var(--border); border-radius: var(--r-md); padding: 24px;">
+            <div class="section-head" style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0; font-size:16px;">🌍 Global Performance Report</h3>
+              <span style="font-size:12px;color:var(--t3)">Compared to all users</span>
+            </div>
+            <p style="font-size:14px;color:var(--t2);line-height:1.6;margin:12px 0;">
+              Based on global simulator data, your trading profile places you among the top tier of active investors.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <span class="badge"
+                style="background:rgba(255,140,0,.15);color:#ff8c00;padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid rgba(255,140,0,.3)">🔥
+                Top 2% Risk Taker</span>
+              <span class="badge"
+                style="background:rgba(57,255,20,.15);color:var(--cyan);padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid rgba(57,255,20,.3)">🧠
+                Top 5% Rationality</span>
+              <span class="badge"
+                style="background:rgba(74,158,255,.15);color:#4a9eff;padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid rgba(74,158,255,.3)">📈
+                Top 10% Total Return</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="ai-insight-card">
+            <div class="ai-insight-top">
+              <span class="ai-badge">🤖 AI Insight</span>
+              <span id="ai-insight-title" style="font-size:13px;color:var(--t2)">No trades yet</span>
+            </div>
+            <p id="ai-insight-text" style="font-size:14px;color:var(--t2);line-height:1.65;margin-top:12px">
+              Make your first trade in the Simulator to see what your AI coach thinks about your investing style.
+            </p>
+            <button type="button" class="btn btn-primary" style="margin-top:16px" onclick="navigate('simulator')">Open
+              Simulator →</button>
+          </div>
+
+          <div class="detections-card">
+            <div class="section-head">
+              <h3>Recent AI Detections</h3>
+              <span style="font-size:12px;color:var(--t3)">Auto from your trades</span>
+            </div>
+            <div id="dash-detections" class="detections-list">
+              <div class="empty-inline">🧠 No detections yet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="view-simulator" class="content sim-content" style="display:none">
+        <div class="ticker-bar" id="ticker-bar"></div>
+
+        <div class="sim-layout">
+
+          <div class="watchlist-panel">
+            <div class="mkt-tabs">
+              <button type="button" class="mkt-tab active" id="tab-indian" onclick="switchMarketTab('indian')">🇮🇳
+                NSE</button>
+              <button type="button" class="mkt-tab" id="tab-global" onclick="switchMarketTab('global')">🌍
+                Global</button>
+              <button type="button" class="mkt-tab" id="tab-crypto" onclick="switchMarketTab('crypto')">₿
+                Crypto</button>
+            </div>
+            <div class="search-wrap">
+              <input id="stock-search" class="stock-search" type="text" placeholder="Search stocks…"
+                oninput="filterStocks(this.value)">
+            </div>
+            <div class="stock-list" id="stock-list"></div>
+          </div>
+
+          <div class="stock-main-panel">
+            <div class="detail-placeholder" id="detail-placeholder">
+              <div style="font-size:64px">📊</div>
+              <h3 style="margin-top:16px;font-size:20px">Select a stock to begin</h3>
+              <p style="color:var(--t3);margin-top:8px;font-size:14px">Browse the watchlist and click any asset to view
+                its chart and trade</p>
+            </div>
+
+            <div id="detail-content" style="display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
+              <div class="detail-header-row">
+                <div>
+                  <div class="detail-name" id="d-name">—</div>
+                  <div class="detail-sub-row">
+                    <span id="d-symbol" class="d-symbol">—</span>
+                    <span id="d-source" class="source-badge sim">🟡 Simulated</span>
+                  </div>
+                </div>
+                <div class="detail-price-col">
+                  <div id="d-price" class="detail-price">—</div>
+                  <div id="d-change" class="detail-change">—</div>
+                </div>
+              </div>
+
+              <div class="detail-stats-bar">
+                <div class="d-stat"><span class="d-stat-l">24H HIGH</span><span id="d-high">—</span></div>
+                <div class="d-stat"><span class="d-stat-l">24H LOW</span><span id="d-low">—</span></div>
+                <div class="d-stat"><span class="d-stat-l">VOLATILITY</span><span id="d-vol">—</span></div>
+                <div class="d-stat"><span class="d-stat-l">MARKET CAP</span><span id="d-cap">—</span></div>
+              </div>
+
+              <!-- Chart Tabs & Type -->
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="chart-tabs">
+                  <button type="button" class="chart-tab active" id="ctab-live" onclick="switchChartTab('live')">Live
+                    (1H)</button>
+                  <button type="button" class="chart-tab" id="ctab-week" onclick="switchChartTab('week')">1 Week</button>
+                  <button type="button" class="chart-tab" id="ctab-month" onclick="switchChartTab('month')">1
+                    Month</button>
+                  <button type="button" class="chart-tab" id="ctab-year" onclick="switchChartTab('year')">1 Year</button>
+                </div>
+                <select id="chart-type-toggle" onchange="toggleChartType(this.value)" style="background:#18181b;color:#ffffff;border:1px solid #2a2a2e;border-radius:4px;padding:4px 8px;font-size:12px;outline:none;cursor:pointer;">
+                  <option value="area" style="background:#18181b;color:#ffffff;">Area Chart</option>
+                  <option value="candlestick" style="background:#18181b;color:#ffffff;">Candlestick</option>
+                </select>
+              </div>
+
+              <!-- Live Chart -->
+              <div class="chart-area" id="chart-live-area"
+                style="position:relative;width:100%;flex:1;min-height:50px;display:flex;flex-direction:column;">
+                <div id="detailChart" style="flex:1;min-height:0"></div>
+              </div>
+
+              <!-- Performance Chart (1W/1M/1Y) -->
+              <div class="chart-area" id="chart-perf-area"
+                style="position:relative;width:100%;flex:1;min-height:50px;display:none;flex-direction:column;">
+                <div id="perfChart" style="flex:1;min-height:0"></div>
+                <div class="year-perf-bar" id="year-perf-bar" style="margin-top:auto"></div>
+              </div>
+
+              <!-- Trade Panel (always visible, no scroll needed) -->
+              <div class="trade-panel">
+                <div class="trade-meta">
+                  <div class="trade-meta-item">
+                    <span class="tm-label">Available Cash</span>
+                    <span class="tm-val" id="tm-cash">₹50,000</span>
+                  </div>
+                  <div class="trade-meta-item" id="tm-holding-wrap" style="display:none">
+                    <span class="tm-label">Your Holding</span>
+                    <span class="tm-val" id="tm-holding">—</span>
+                  </div>
+                </div>
+                <div class="trade-controls-row">
+                  <div class="qty-group">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px; align-items:center;">
+                      <label class="form-label" id="trade-input-label" style="margin:0">Qty</label>
+                      <select id="trade-mode" onchange="toggleTradeMode()"
+                        style="background:transparent; border:none; color:var(--cyan); font-size:10px; cursor:pointer; text-transform:uppercase; outline:none;">
+                        <option value="qty" style="background:#18181b;color:#ffffff;">By QTY</option>
+                        <option value="value" style="background:#18181b;color:#ffffff;">By VAL</option>
+                      </select>
+                    </div>
+                    <div class="qty-row">
+                      <button type="button" class="qty-btn" onclick="adjustQty(-1)">−</button>
+                      <input id="trade-qty" class="qty-input" type="number" value="1" min="1" step="any"
+                        oninput="updateTradeTotal()">
+                      <button type="button" class="qty-btn" onclick="adjustQty(1)">+</button>
+                    </div>
+                  </div>
+                  <div class="sl-group" style="display:flex; flex-direction:column; flex-shrink:0;">
+                    <label class="form-label" style="margin-bottom:4px">Stop Loss (₹)</label>
+                    <input id="trade-sl" class="qty-input" type="number" placeholder="Optional" min="0" step="any"
+                      style="width:75px; flex:1; text-align:left; padding-left:8px;">
+                  </div>
+                  <div class="trade-total-box">
+                    <div class="form-label" id="trade-total-label" style="margin-bottom:2px">Total</div>
+                    <div id="trade-total" class="trade-total-val">—</div>
+                  </div>
+                  <div class="trade-btns">
+                    <button type="button" class="tbtn tbtn-buy" id="btn-buy" onclick="executeTrade('buy')">▲
+                      BUY</button>
+                    <button type="button" class="tbtn tbtn-sell" id="btn-sell" onclick="executeTrade('sell')">▼
+                      SELL</button>
+                    <button type="button" class="tbtn tbtn-hold" onclick="executeTrade('hold')">⏸ HOLD</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-right">
+            <div class="sim-port">
+              <div class="sim-port-header">
+                <span>💼 Portfolio</span>
+                <button type="button" class="link-btn" onclick="navigate('portfolio')">Full Analysis →</button>
+              </div>
+              <div class="sim-port-stats">
+                <div>
+                  <div class="sp-label">Cash</div>
+                  <div class="sp-val" id="sp-cash">₹50,000</div>
+                </div>
+                <div>
+                  <div class="sp-label">P&L</div>
+                  <div id="sp-pnl" class="sp-pnl">₹0</div>
+                </div>
+              </div>
+              <div id="sp-holdings" class="sp-holdings">
+                <div class="sp-empty">No holdings yet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="behavior-popup" class="behavior-popup" style="display:none">
+          <div class="bp-top">
+            <div class="bp-icon-wrap">
+              <span id="bp-icon" style="font-size:36px">🧠</span>
+            </div>
+            <div class="bp-text">
+              <div id="bp-emotion" class="bp-emotion">Rational Decision</div>
+              <div id="bp-bias-label" class="bp-bias-label">Cognitive Bias Detected</div>
+            </div>
+            <div class="bp-score-wrap">
+              <div class="bp-score-label">BIAS SCORE</div>
+              <div id="bp-score" class="bp-score-val">2/10</div>
+            </div>
+            <button type="button" class="bp-close" onclick="closeBehaviorPopup()">✕</button>
+          </div>
+          <p id="bp-insight" class="bp-insight"></p>
+          <div id="bp-tips" class="bp-tips"></div>
+        </div>
+      </div>
+
+
+      <div id="view-portfolio" class="content" style="display:none">
+        <div class="port-page-header">
+          <div>
+            <div class="section-tag" style="margin-bottom:8px">AI Analysis</div>
+            <h2>🤖 Your Emotional Report</h2>
+            <p style="color:var(--t3);font-size:14px;margin-top:4px">Your full behavioral finance assessment —
+              automatically generated from your trades</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="runPortfolioAI()">🔄 Refresh Analysis</button>
+        </div>
+
+        <div id="port-empty" class="port-empty">
+          <div style="font-size:56px">🤖</div>
+          <h3 style="margin-top:16px; font-family:'Syne', sans-serif;">No trades to analyze yet</h3>
+          <p style="color:var(--t3);margin-top:8px">Make at least one trade in the Simulator to get your behavioral
+            analysis.</p>
+          <button type="button" class="btn btn-primary" style="margin-top:20px" onclick="navigate('simulator')">Open
+            Simulator
+            →</button>
+        </div>
+
+        <div id="port-report" style="display:none">
+
+          <div class="port-score-row">
+            <div class="psc rationality">
+              <div class="psc-label">RATIONALITY SCORE</div>
+              <div class="psc-val" id="port-rationality">—</div>
+              <div class="rationality-bar">
+                <div id="rationality-fill" class="rationality-fill"></div>
+              </div>
+              <div class="psc-desc" id="port-rat-desc">—</div>
+            </div>
+            <div class="psc bias">
+              <div class="psc-label">PRIMARY BIAS</div>
+              <div class="psc-val" id="port-bias-icon">—</div>
+              <div class="psc-val2" id="port-bias-name">—</div>
+              <div class="psc-desc" id="port-bias-desc">—</div>
+            </div>
+            <div class="psc return">
+              <div class="psc-label">TOTAL RETURN</div>
+              <div class="psc-val" id="port-return">—</div>
+              <div class="psc-desc" id="port-return-desc">—</div>
+            </div>
+            <div class="psc winrate">
+              <div class="psc-label">WIN RATE</div>
+              <div class="psc-val" id="port-winrate">—</div>
+              <div class="psc-desc" id="port-winrate-desc">—</div>
+            </div>
+          </div>
+
+          <div class="port-grid">
+
+            <div class="port-card">
+              <h3 class="port-card-title">📊 Behavioral Pattern Breakdown</h3>
+              <div id="behavior-breakdown" class="behavior-breakdown"></div>
+            </div>
+
+            <div class="port-card">
+              <h3 class="port-card-title">🥧 Portfolio Composition</h3>
+              <div id="composition-empty" style="display:none;text-align:center;padding:40px 0;color:var(--t3)">No
+                holdings</div>
+              <div style="position:relative;height:220px;width:100%;">
+                <canvas id="compositionChart"></canvas>
+              </div>
+              <div id="comp-legend" class="comp-legend"></div>
+            </div>
+
+            <div class="port-card full-span">
+              <h3 class="port-card-title">🕐 Trade Timeline — AI Emotion Tags</h3>
+              <div id="trade-timeline" class="trade-timeline"></div>
+            </div>
+
+            <div class="port-card full-span">
+              <h3 class="port-card-title">🤖 AI Recommendations</h3>
+              <div id="ai-recs" class="ai-recs-grid"></div>
+            </div>
+
+          </div>
+        </div>
+        <div id="view-leaderboard" class="content" style="display:none">
+          <div class="lb-header">
+            <div class="sec-tag">Global Rankings</div>
+            <h2 class="sec-title">Leaderboard</h2>
+          </div>
+          <div class="lb-body">
+            <div class="lb-podium">
+              <div class="pod-card" style="margin-bottom:20px">
+                <div class="pod-rank">2</div>
+                <div class="pod-avatar">SS</div>
+                <div class="pod-name">Sarah S.</div>
+                <div class="pod-pts">82 <span>pts</span></div>
+                <div style="margin-top:10px"><span class="badge badge-blue" style="font-size:10px">🧠 Smart
+                    Decision</span></div>
+              </div>
+              <div class="pod-card first">
+                <div class="pod-rank" style="color:var(--cyan)">1</div>
+                <div class="pod-avatar" style="width:60px;height:60px;font-size:22px">KT</div>
+                <div class="pod-name" style="font-size:15px;font-weight:400">Kai T.</div>
+                <div class="pod-pts" style="font-size:24px">94 <span>pts</span></div>
+                <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+                  <span class="badge badge-green" style="font-size:10px">🧘 Calm</span>
+                  <span class="badge badge-orange" style="font-size:10px">⚡ Master</span>
+                </div>
+              </div>
+              <div class="pod-card" style="margin-bottom:20px">
+                <div class="pod-rank">3</div>
+                <div class="pod-avatar">MR</div>
+                <div class="pod-name">Marcus R.</div>
+                <div class="pod-pts">75 <span>pts</span></div>
+                <div style="margin-top:10px"><span class="badge badge-orange" style="font-size:10px">⚡ Risk
+                    Master</span></div>
+              </div>
+            </div>
+            <div class="lb-table-wrap">
+              <div class="lb-row" style="border-bottom:1px solid var(--border);background:rgba(42,42,46,.2)">
+                <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)">Rank</span>
+                <span
+                  style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)">Investor</span>
+                <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)">Rationality
+                  Score</span>
+                <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)">Badges</span>
+                <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)">Return</span>
+              </div>
+              <div class="lb-row"><span class="lb-rank">4</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm">JL</div><span class="lb-name">Jamie L.</span>
+                </div><span class="lb-pts-val">71</span>
+                <div class="lb-badges-col"><span class="badge badge-green" style="font-size:10px">🧘</span></div><span
+                  class="pos stat-change up">+31.2%</span>
+              </div>
+              <div class="lb-row"><span class="lb-rank">5</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm">PC</div><span class="lb-name">Priya C.</span>
+                </div><span class="lb-pts-val">68</span>
+                <div class="lb-badges-col"><span class="badge badge-blue" style="font-size:10px">🧠</span></div><span
+                  class="pos stat-change up">+28.8%</span>
+              </div>
+              <div class="lb-row you" id="lb-user-row">
+                <span class="lb-rank" style="color:var(--cyan)">6</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm" style="border-color:var(--cyan);color:var(--cyan)" id="lb-user-avatar">AC
+                  </div>
+                  <span class="lb-name" style="color:var(--cyan)" id="lb-user-name">You</span>
+                </div>
+                <span class="lb-pts-val" style="color:var(--cyan)" id="lb-user-score">—</span>
+                <div class="lb-badges-col"><span class="badge badge-orange" style="font-size:10px">⚡</span></div>
+                <span class="pos stat-change neutral" id="lb-user-return">—</span>
+              </div>
+              <div class="lb-row"><span class="lb-rank">7</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm">DK</div><span class="lb-name">Dan K.</span>
+                </div><span class="lb-pts-val">62</span>
+                <div class="lb-badges-col"></div><span class="pos stat-change up">+9.4%</span>
+              </div>
+              <div class="lb-row"><span class="lb-rank">8</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm">EM</div><span class="lb-name">Emma M.</span>
+                </div><span class="lb-pts-val">54</span>
+                <div class="lb-badges-col"><span class="badge badge-blue" style="font-size:10px">🧠</span></div><span
+                  class="neg stat-change down">-2.1%</span>
+              </div>
+              <div class="lb-row"><span class="lb-rank">9</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm">TN</div><span class="lb-name">Tom N.</span>
+                </div><span class="lb-pts-val">45</span>
+                <div class="lb-badges-col"></div><span class="pos stat-change up">+4.8%</span>
+              </div>
+              <div class="lb-row"><span class="lb-rank">10</span>
+                <div class="lb-user">
+                  <div class="lb-avatar-sm">BW</div><span class="lb-name">Belle W.</span>
+                </div><span class="lb-pts-val">32</span>
+                <div class="lb-badges-col"></div><span class="neg stat-change down">-7.3%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Notifications View ── -->
+      <div id="view-notifications" class="content" style="display:none">
+        <div class="port-page-header">
+          <div>
+            <h2>Notifications</h2>
+            <p style="color:var(--t2);font-size:14px;margin-top:6px;font-weight:300">Trade confirmations, AI alerts
+              &amp; market events.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="clearNotifications()">Clear All</button>
+        </div>
+        <div id="notif-page-list" class="notif-page-list">
+          <div class="notif-empty" style="padding:80px 0;text-align:center;color:var(--t3);font-size:14px;">
+            🔔 No notifications yet.<br><span
+              style="font-size:12px;margin-top:8px;display:block;font-weight:300">They'll appear here after your first
+              trade.</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- AI Tutor Floating Panel -->
+  <div id="ai-tutor-panel" class="ai-tutor-panel" style="display:none;">
+    <div class="ai-tutor-header">
+      <div class="ai-tutor-title">
+        <span style="font-size:20px">✨</span>
+        <div>
+          <div style="font-size:13px;font-weight:400;color:var(--cyan);letter-spacing:.08em">AI Trading Tutor</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:2px">Powered by Grok</div>
+        </div>
+      </div>
+      <button type="button" class="ai-tutor-close" onclick="toggleAITutor()">✕</button>
+    </div>
+    <div class="ai-tutor-messages" id="ai-tutor-messages">
+      <div class="tutor-msg tutor-ai">
+        <div class="tutor-msg-inner">👋 Hi! I'm your AI trading tutor powered by Grok. I can help you learn trading
+          concepts, understand market psychology, and improve your investing strategy. What would you like to learn
+          today?</div>
+      </div>
+      <div class="tutor-quick-btns">
+        <button type="button" class="tutor-quick" onclick="tutorQuick('What is dollar-cost averaging?')">Dollar-Cost
+          Averaging</button>
+        <button type="button" class="tutor-quick" onclick="tutorQuick('How do I manage risk?')">Risk Management</button>
+        <button type="button" class="tutor-quick" onclick="tutorQuick('What is FOMO in trading?')">FOMO in
+          Trading</button>
+        <button type="button" class="tutor-quick" onclick="tutorQuick('Explain P&E ratio')">P/E Ratio</button>
+        <button type="button" class="tutor-quick" onclick="tutorQuick('What is stop-loss?')">Stop-Loss</button>
+        <button type="button" class="tutor-quick" onclick="tutorQuick('How to read candlestick charts?')">Candlestick
+          Charts</button>
+      </div>
+    </div>
+    <div class="ai-tutor-input-row">
+      <input id="ai-tutor-input" class="ai-tutor-input" type="text" placeholder="Ask anything about trading..."
+        onkeydown="if(event.key==='Enter')sendTutorMessage()">
+      <button type="button" class="ai-tutor-send" id="ai-tutor-send" onclick="sendTutorMessage()">➤</button>
+    </div>
+    <div class="ai-tutor-footer">Responses use built-in trading knowledge + Grok AI</div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
